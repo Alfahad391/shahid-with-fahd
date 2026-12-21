@@ -208,13 +208,14 @@ $('f').onsubmit=e=>{e.preventDefault();let link=$('link').value.trim();if(link&&
  const x={...cur,name:$('name').value.trim(),link,cat:document.querySelector('[name=cat]:checked').value};
  if(/\.m3u8(\?|$)/i.test(x.link)){x.stream=x.link;x.link=''}else delete x.stream;
  const m=!x.name?'اكتب الاسم أولًا.':!x.stream&&(!ok(x.link)||!ytId(x.link))?'الصق رابط يوتيوب، أو رابط قناة ينتهي بـ m3u8.':'';if(m){$('err').textContent=m;$('err').hidden=false;return}
- x.id||=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));x.at||=Date.now();put(x);$('dlg').close();toast('تم الحفظ')};
+ x.edited=true;x.id||=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));x.at||=Date.now();put(x);$('dlg').close();toast('تم الحفظ')};
 
 async function seed(){
  // Saved list on this device + any new episodes added to clips.json on GitHub
  // (episodes deleted on this device stay deleted).
  const saved=load(KEY,null),gone=new Set(load(DKEY,[]));items=saved||[];if(saved)draw();
  try{const r=await fetch('clips.json',{cache:'no-store'}),base=await r.json(),have=new Set(items.map(x=>x.id));
+  const bm=new Map(base.map(x=>[x.id,x]));items=items.map(x=>{const b=bm.get(x.id);return b&&!x.edited?{...x,name:b.name,link:b.link,stream:b.stream,cat:b.cat}:x});
   items=[...items,...base.filter(x=>!have.has(x.id)&&!gone.has(x.id))];commit()}
  catch{draw();if(!items.length)note('ما قدرت أحمّل قائمة الحلقات. حدّث الصفحة.')}
 }
