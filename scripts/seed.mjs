@@ -21,5 +21,15 @@ for (const s of sections) {
     });
   }
 }
+// Live channels: added to the site's "قنوات مباشرة" section and written as an
+// IPTV playlist (public/channels.m3u8) for VLC or any IPTV app.
+const { channels } = JSON.parse(readFileSync("data/channels.json", "utf8"));
+let m3u = "#EXTM3U\n";
+channels.forEach((ch, i) => {
+  items.push({ id: `live-${i}-${ch.name}`, name: ch.name, stream: ch.url, cat: "live", at: at-- });
+  m3u += `#EXTINF:-1 group-title="${ch.group}",${ch.name}\n${ch.url}\n`;
+});
+writeFileSync("public/channels.m3u8", m3u);
+
 writeFileSync("public/clips.json", JSON.stringify(items, null, 1));
-console.log(`public/clips.json: ${items.length} clips`);
+console.log(`public/clips.json: ${items.length} items, public/channels.m3u8: ${channels.length} channels`);
