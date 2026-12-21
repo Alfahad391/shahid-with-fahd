@@ -33,3 +33,11 @@ writeFileSync("public/channels.m3u8", m3u);
 
 writeFileSync("public/clips.json", JSON.stringify(items, null, 1));
 console.log(`public/clips.json: ${items.length} items, public/channels.m3u8: ${channels.length} channels`);
+
+// Control panel file: same page as index.html, opening straight on the panel.
+const page = readFileSync("public/index.html", "utf8")
+  .replace("<title>شاهد مع الفهد</title>", "<title>لوحة تحكم الفهد</title>")
+  .replace("if(location.hash==='#panel')view='panel';", "view='panel';");
+if (!page.includes("view='panel';\nwindow")) throw new Error("panel.html: marker not found");
+writeFileSync("public/panel.html", "<!-- هذا الملف ينبني لحاله من index.html، عدّل index.html بدال هذا -->\n" + page);
+console.log("public/panel.html written");
