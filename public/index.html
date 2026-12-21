@@ -95,6 +95,7 @@ fieldset{border:0;padding:0;margin:0}
 .ch span{display:grid;place-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:99px;font-weight:800}
 .ch :checked+span{background-color:var(--or);color:#240b00;border-color:#ffd27a}
 .ch :focus-visible+span{outline:3px solid #fff}
+.up{display:flex;align-items:center;justify-content:center;position:relative;min-height:76px;border:2px dashed var(--or);border-radius:20px;background:#1a0848;font:800 20px Baloo,sans-serif;cursor:pointer}.up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}#vp{display:block;width:100%;max-height:220px;background:#000;border-radius:16px;margin-top:10px}#vp[hidden]{display:none}#vs{margin-top:6px;font-weight:800;color:#ffe2a0}
 #err{color:#ffd27a;font-weight:800}.fb{display:flex;gap:10px}.fb button{flex:1;border-radius:99px;border:2px solid var(--line);min-height:52px;font-size:20px}
 #toast{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#240b52;border-radius:99px;padding:6px 22px;display:flex;align-items:center;gap:14px;font-weight:800;white-space:nowrap;box-shadow:0 8px 30px #000a}#toast button{color:#b34300;text-decoration:underline}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
@@ -115,7 +116,9 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 
 <dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate><h2 id="dt">أضف مقطعًا</h2>
 <label><b>الاسم</b><input type="text" id="name" maxlength="60" autocomplete="off" placeholder="اكتب اسم المسلسل"></label>
-<label><b>رابط يوتيوب أو رابط قناة m3u8</b><input type="url" id="link" dir="ltr" autocomplete="off" placeholder="https://youtu.be/...  أو  https://.../index.m3u8"></label>
+<fieldset><legend>من وين الفيديو؟</legend><div class="ch"><label><input type="radio" name="src" value="url" checked><span>رابط يوتيوب أو m3u8</span></label><label><input type="radio" name="src" value="dev"><span>ملف من جهازي</span></label></div></fieldset>
+<label id="lw"><b>الرابط</b><input type="url" id="link" dir="ltr" autocomplete="off" placeholder="https://youtu.be/...  أو  https://.../index.m3u8"></label>
+<div id="dev" hidden><label class="up"><span id="vt">اختر فيديو من جهازك</span><input type="file" id="vfile" accept="video/*"></label><video id="vp" playsinline muted controls hidden></video><p id="vs" role="status"></p></div>
 <fieldset><legend>القسم</legend><div class="ch" id="fc"></div></fieldset>
 <p id="err" role="alert" hidden></p><div class="fb"><button class="on" id="save">حفظ</button><button type="button" id="no">إلغاء</button></div></form></dialog>
 
@@ -139,7 +142,7 @@ let items=[],set=load(SKEY,{showAd:false,adLink:''}),view='home',cur=null,undo=n
 
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);return m?m[1]:''};
 const ok=u=>/^https:\/\/((www|m|music)\.)?(youtube\.com|youtu\.be)\/\S+/i.test(u||'');
-const pic=x=>{const id=ytId(x.link);return id?`background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`:x.stream?'background:radial-gradient(circle at 30% 30%,#ff5a5a,#7a0d2e 70%)':''};
+const pic=x=>{if(x.thumb&&/^data:image\//.test(x.thumb))return `background-image:url(${x.thumb})`;const id=ytId(x.link);return id?`background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`:x.stream?'background:radial-gradient(circle at 30% 30%,#ff5a5a,#7a0d2e 70%)':''};
 
 $('nav').innerHTML=N.map(n=>`<button data-v="${n[0]}">${ic(n[2])}${n[1]}</button>`).join('');
 $('cats').innerHTML=T.map(n=>`<button data-v="${n[0]}" style="--c:${n[3]}">${ic(n[2])}${n[1]}</button>`).join('');
@@ -169,7 +172,7 @@ function draw(){
  else{const t=T.find(x=>x[0]===view),own=view==='fav'||view==='later',r=own?vis.filter(x=>x[view]):of(view);
   h=head(t[1],t[2])+(own&&!r.length?`<p>${view==='fav'?'اضغط النجمة على أي مقطع، ويظهر هنا.':'اضغط الساعة على أي مقطع، ويظهر هنا.'}</p>`:`<div class="grid">${r.map(card).join('')}${own?'':blank(view)}</div>`)}
  const row=[...document.querySelectorAll('.row')].map(e=>e.scrollLeft);$('out').innerHTML=h;document.querySelectorAll('.row').forEach((e,i)=>e.scrollLeft=row[i]||0);
- first=vis.find(x=>ytId(x.link)||x.stream);
+ first=vis.find(x=>ytId(x.link)||x.stream||x.local);
 }
 const note=t=>{$('note').textContent=t;$('note').hidden=!t};
 const toast=(t,u)=>{clearTimeout(tt);undo=u;const e=$('toast');e.firstChild.textContent=t;e.lastChild.hidden=!u;e.hidden=false;tt=setTimeout(()=>e.hidden=true,7000)};
@@ -177,10 +180,29 @@ const commit=()=>{items.sort((a,b)=>b.at-a.at);if(!store(KEY,items))note('ما �
 const put=x=>{items=[x,...items.filter(i=>i.id!==x.id)];store(DKEY,load(DKEY,[]).filter(i=>i!==x.id));commit()};
 const del=id=>{items=items.filter(i=>i.id!==id);store(DKEY,[...new Set([...load(DKEY,[]),id])]);commit()};
 
-function open(x){cur=x;$('dt').textContent=x.id?'تعديل المقطع':'أضف مقطعًا';$('name').value=x.name||'';$('link').value=x.stream||x.link||'';
+function open(x){cur=x;pick=null;$('vs').textContent='';$('vp').hidden=true;document.querySelector(`[name=src][value=${x.local?'dev':'url'}]`).checked=true;src();if(x.local)$('vs').textContent='الفيديو محفوظ. اختر ملف ثاني إذا تبغى تغيّره.';$('dt').textContent=x.id?'تعديل المقطع':'أضف مقطعًا';$('name').value=x.name||'';$('link').value=x.stream||x.link||'';
  document.querySelector(`[name=cat][value=${C.some(c=>c[0]===x.cat)?x.cat:'series'}]`).checked=true;$('err').hidden=true;if(!$('dlg').open)$('dlg').showModal()}
 let hls=null;
-const play=(link,name,stream)=>{if(stream){$('ad').setAttribute('aria-label',name);$('adbox').innerHTML='<video controls autoplay playsinline></video>';const v=$('adbox').firstChild;
+/* Videos from the device are kept in this browser (IndexedDB), not uploaded anywhere. */
+const vdb=()=>new Promise((y,n)=>{const r=indexedDB.open('fahd-videos',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+const vput=async(k,blob)=>{const d=await vdb();return new Promise((y,n)=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(blob,k);t.oncomplete=y;t.onerror=()=>n(t.error)})};
+const vget=async k=>{const d=await vdb();return new Promise((y,n)=>{const r=d.transaction('v').objectStore('v').get(k);r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)})};
+const vdel=async k=>{try{const d=await vdb();d.transaction('v','readwrite').objectStore('v').delete(k)}catch{}};
+let pick=null,purl=null;
+const isDev=()=>document.querySelector('[name=src]:checked').value==='dev';
+const src=()=>{$('dev').hidden=!isDev();$('lw').hidden=isDev();$('err').hidden=true};
+document.querySelectorAll('[name=src]').forEach(r=>r.onchange=src);
+$('vfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;pick=null;$('vs').textContent='نفتح الفيديو…';
+ const v=$('vp');if(purl)URL.revokeObjectURL(purl);purl=URL.createObjectURL(f);v.src=purl;v.hidden=false;
+ try{await new Promise((y,n)=>{v.onloadeddata=y;v.onerror=n;setTimeout(n,20000)});
+  v.currentTime=Math.min(2,(v.duration||6)/3);await new Promise(y=>{v.onseeked=y;setTimeout(y,3000)});
+  const k=Math.min(1,480/v.videoWidth),c=document.createElement('canvas');c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  pick={file:f,thumb:c.toDataURL('image/jpeg',.7)};if(!$('name').value.trim())$('name').value=f.name.replace(/\.[^.]+$/,'').slice(0,60);
+  $('vs').textContent='الفيديو جاهز ('+Math.round(f.size/1048576)+' ميجا). اضغط «حفظ».'}
+ catch{pick=null;v.hidden=true;$('vs').textContent='';$('err').textContent='هذا الفيديو ما يفتح في المتصفح. جرّب ملف MP4.';$('err').hidden=false}};
+const play=async(link,name,stream,local)=>{if(local){let b=null;try{b=await vget(local)}catch{}if(!b){toast('الفيديو مو محفوظ في هذا الجهاز');return}
+  if(purl)URL.revokeObjectURL(purl);purl=URL.createObjectURL(b);$('ad').setAttribute('aria-label',name);$('adbox').innerHTML='<video controls autoplay playsinline></video>';const v=$('adbox').firstChild;v.src=purl;$('ad').showModal();v.play().catch(()=>{});return}
+ if(stream){$('ad').setAttribute('aria-label',name);$('adbox').innerHTML='<video controls autoplay playsinline></video>';const v=$('adbox').firstChild;
   const fail=()=>{$('adbox').innerHTML='<p style="padding:60px 20px;text-align:center">القناة ما اشتغلت الحين. جرّب بعدين، أو افتحها في VLC.</p>'};
   if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=stream;
   else if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(stream);hls.attachMedia(v);hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail()})}
@@ -198,14 +220,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.s)b.closest('section').querySelector('.row').scrollBy({left:-d.s*b.closest('section').clientWidth*.8,behavior:'smooth'});
  else if(d.a==='new')open({cat:d.c});
  else if(d.a){const x=items.find(i=>i.id===d.id);if(!x)return;
-  if(d.a==='play')play(x.link,x.name,x.stream);else if(d.a==='ed')open(x);else if(d.a==='del'){del(x.id);toast('انحذف',()=>put(x))}else if(d.a==='top')put({...x,at:Date.now()});else put({...x,[d.a]:!x[d.a]})}});
+  if(d.a==='play')play(x.link,x.name,x.stream,x.local);else if(d.a==='ed')open(x);else if(d.a==='del'){del(x.id);let back=false;toast('انحذف',()=>{back=true;put(x)});if(x.local)setTimeout(()=>{if(!back)vdel(x.local)},8000)}else if(d.a==='top')put({...x,at:Date.now()});else put({...x,[d.a]:!x[d.a]})}});
 $('add').onclick=()=>open({cat:C.some(c=>c[0]===view)?view:'series'});
 $('edit').onclick=()=>{view='panel';$('q').value='';draw();$('out').scrollIntoView({behavior:'smooth'})};$('q').oninput=draw;$('no').onclick=()=>$('dlg').close();
-$('go').onclick=e=>{e.preventDefault();first?play(first.link,first.name,first.stream):open({cat:'series'})};
+$('go').onclick=e=>{e.preventDefault();first?play(first.link,first.name,first.stream,first.local):open({cat:'series'})};
 $('toast').lastChild.onclick=()=>{undo?.();$('toast').hidden=true};
 $('adb').onclick=()=>play(set.adLink,'إعلان رمضان');$('adx').onclick=()=>$('ad').close();$('ad').onclose=()=>{if($('ad').open)return;if(hls){hls.destroy();hls=null}$('adbox').innerHTML='';$('yt').hidden=true};
-$('f').onsubmit=e=>{e.preventDefault();let link=$('link').value.trim();if(link&&!/^https?:/i.test(link))link='https://'+link;link=link.replace(/^http:/i,'https:');
- const x={...cur,name:$('name').value.trim(),link,cat:document.querySelector('[name=cat]:checked').value};
+$('f').onsubmit=async e=>{e.preventDefault();
+ if(isDev()){const name=$('name').value.trim();if(!name){$('err').textContent='اكتب الاسم أولًا.';$('err').hidden=false;return}
+  if(!pick&&!cur.local){$('err').textContent='اختر الفيديو من جهازك أولًا.';$('err').hidden=false;return}
+  const x={...cur,name,cat:document.querySelector('[name=cat]:checked').value,link:'',edited:true};delete x.stream;
+  x.id||=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));x.at||=Date.now();
+  if(pick){$('save').disabled=true;$('vs').textContent='نحفظ الفيديو…';const k='v-'+x.id+'-'+Date.now();
+   try{await vput(k,pick.file);if(x.local&&x.local!==k)vdel(x.local);x.local=k;x.thumb=pick.thumb}
+   catch{$('save').disabled=false;$('vs').textContent='';$('err').textContent='ما في مساحة كافية في المتصفح لهذا الفيديو. جرّب فيديو أصغر.';$('err').hidden=false;return}
+   $('save').disabled=false}
+  put(x);$('dlg').close();toast('تم الحفظ');return}
+ let link=$('link').value.trim();if(link&&!/^https?:/i.test(link))link='https://'+link;link=link.replace(/^http:/i,'https:');
+ const x={...cur,name:$('name').value.trim(),link,local:undefined,thumb:undefined,cat:document.querySelector('[name=cat]:checked').value};
  if(/\.m3u8(\?|$)/i.test(x.link)){x.stream=x.link;x.link=''}else delete x.stream;
  const m=!x.name?'اكتب الاسم أولًا.':!x.stream&&(!ok(x.link)||!ytId(x.link))?'الصق رابط يوتيوب، أو رابط قناة ينتهي بـ m3u8.':'';if(m){$('err').textContent=m;$('err').hidden=false;return}
  x.edited=true;x.id||=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));x.at||=Date.now();put(x);$('dlg').close();toast('تم الحفظ')};
