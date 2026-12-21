@@ -219,6 +219,8 @@ async function seed(){
   items=[...items,...base.filter(x=>!have.has(x.id)&&!gone.has(x.id))];commit()}
  catch{draw();if(!items.length)note('ما قدرت أحمّل قائمة الحلقات. حدّث الصفحة.')}
 }
+if(location.hash==='#panel')view='panel';
+window.addEventListener('hashchange',()=>{if(location.hash==='#panel'){view='panel';draw()}});
 draw();seed();
 </script>
 </body>
