@@ -1,5 +1,5 @@
 {
-  "note": "قنوات بث مباشر مجانية من البث الرسمي للقنوات (المصدر: قائمة iptv-org للقنوات السعودية). أضف قناة: name + url ينتهي بـ m3u8",
+  "note": "قنوات بث مباشر مجانية من البث الرسمي للقنوات (المصدر: قائمة iptv-org للقنوات السعودية). أضف قناة: name + url ينتهي بـ m3u8. \"web\": false = تشتغل في VLC وتطبيقات IPTV بس، ما تطلع في الموقع.",
   "channels": [
     {
       "name": "السعودية",
@@ -24,12 +24,14 @@
     {
       "name": "اقرأ",
       "group": "دينية",
-      "url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8"
+      "url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8",
+      "web": false
     },
     {
       "name": "اقرأ – قرآن",
       "group": "دينية",
-      "url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8"
+      "url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8",
+      "web": false
     },
     {
       "name": "الحدث",
@@ -54,17 +56,20 @@
     {
       "name": "أطفال ومواهب",
       "group": "أطفال",
-      "url": "https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
+      "url": "https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8",
+      "web": false
     },
     {
       "name": "محمد عبده",
       "group": "طرب",
-      "url": "https://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8"
+      "url": "https://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8",
+      "web": false
     },
     {
       "name": "عبدالمجيد عبدالله",
       "group": "طرب",
-      "url": "https://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8"
+      "url": "https://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8",
+      "web": false
     }
   ]
 }

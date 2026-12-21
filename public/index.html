@@ -203,7 +203,7 @@ $('add').onclick=()=>open({cat:C.some(c=>c[0]===view)?view:'series'});
 $('edit').onclick=()=>{view='panel';$('q').value='';draw();$('out').scrollIntoView({behavior:'smooth'})};$('q').oninput=draw;$('no').onclick=()=>$('dlg').close();
 $('go').onclick=e=>{e.preventDefault();first?play(first.link,first.name,first.stream):open({cat:'series'})};
 $('toast').lastChild.onclick=()=>{undo?.();$('toast').hidden=true};
-$('adb').onclick=()=>play(set.adLink,'إعلان رمضان');$('adx').onclick=()=>$('ad').close();$('ad').onclose=()=>{if(hls){hls.destroy();hls=null}$('adbox').innerHTML='';$('yt').hidden=true};
+$('adb').onclick=()=>play(set.adLink,'إعلان رمضان');$('adx').onclick=()=>$('ad').close();$('ad').onclose=()=>{if($('ad').open)return;if(hls){hls.destroy();hls=null}$('adbox').innerHTML='';$('yt').hidden=true};
 $('f').onsubmit=e=>{e.preventDefault();let link=$('link').value.trim();if(link&&!/^https?:/i.test(link))link='https://'+link;link=link.replace(/^http:/i,'https:');
  const x={...cur,name:$('name').value.trim(),link,cat:document.querySelector('[name=cat]:checked').value};
  if(/\.m3u8(\?|$)/i.test(x.link)){x.stream=x.link;x.link=''}else delete x.stream;
