@@ -58,9 +58,10 @@ input[type=text],input[type=search],input[type=url]{font:500 17px Taj,sans-serif
 input::placeholder{color:#b9a6e6}.tools input{flex:1 1 220px;width:auto;border-radius:99px}
 .rh{display:flex;align-items:center;gap:10px;margin:22px 0 10px}.rh h2{font-size:26px;line-height:1.2;flex:1}.rh>svg{color:var(--or);width:32px;height:32px}
 .rh button{width:44px;border-radius:50%;border:2px solid var(--line);background:var(--panel);display:grid;place-items:center}
-.row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/5);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;scrollbar-width:none}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 96px)/7);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;scrollbar-width:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:16px}
 .card{scroll-snap-align:start;border:2px solid var(--line);border-radius:18px;background:#1d0a4c;overflow:hidden;box-shadow:0 8px 20px #0007;display:flex;flex-direction:column}
+.card.p .pic{aspect-ratio:27/40}.card.p .inf{flex-wrap:wrap;justify-content:flex-end;padding:6px 10px 2px}.card.p .inf h3{font-size:15px;flex:1 0 100%;order:-1;min-height:2.7em;padding:0}.card.p .inf button{min-height:36px;width:36px}
 .pic{position:relative;display:block;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#3a1585,#a83a0b) center/cover;padding:0}
 .pic i{position:absolute;inset-inline-end:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#1a0848cc;display:grid;place-items:center}
 .pic i svg{width:22px;height:22px}
@@ -70,8 +71,8 @@ input::placeholder{color:#b9a6e6}.tools input{flex:1 1 220px;width:auto;border-r
 .inf .y.l svg{fill:none}
 .new{color:var(--soft);min-height:52px;display:grid;place-items:center;font-size:16px}
 #note{background:#2a1063;border:2px solid var(--line);border-radius:16px;padding:10px 16px;margin-top:14px;color:var(--soft)}
-@media(max-width:900px){main{padding-inline:14px}.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.row{grid-auto-columns:72%}.rh h2{font-size:23px}}
-@media(min-width:901px) and (max-width:1200px){.cats button{font-size:14px}.row{grid-auto-columns:calc((100% - 32px)/3)}}
+@media(max-width:900px){main{padding-inline:14px}.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.row{grid-auto-columns:44%}.rh h2{font-size:23px}}
+@media(min-width:901px) and (max-width:1200px){.cats button{font-size:14px}.row{grid-auto-columns:calc((100% - 64px)/5)}}
 
 /* Control panel */
 .panel{display:grid;gap:22px;padding-top:22px}.ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ph h2{font-size:clamp(28px,4vw,40px);line-height:1.15;color:#ffe2a0}.ph p{color:var(--soft);flex:1 1 200px}
@@ -96,7 +97,13 @@ fieldset{border:0;padding:0;margin:0}
 .ch :checked+span{background-color:var(--or);color:#240b00;border-color:#ffd27a}
 .ch :focus-visible+span{outline:3px solid #fff}
 .up{display:flex;align-items:center;justify-content:center;position:relative;min-height:76px;border:2px dashed var(--or);border-radius:20px;background:#1a0848;font:800 20px Baloo,sans-serif;cursor:pointer}.up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}#vp{display:block;width:100%;max-height:220px;background:#000;border-radius:16px;margin-top:10px}#vp[hidden]{display:none}#vs{margin-top:6px;font-weight:800;color:#ffe2a0}
-#err{color:#ffd27a;font-weight:800}.fb{display:flex;gap:10px}.fb button{flex:1;border-radius:99px;border:2px solid var(--line);min-height:52px;font-size:20px}
+#err{color:#ffd27a;font-weight:800}
+.imgs{display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:start}.imx{display:grid;gap:6px}.imx b{font:800 16px Baloo,sans-serif}
+.imx .pv{position:relative;border:2px dashed var(--line);border-radius:12px;background:#1a0848 center/cover;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:6px}
+.imx .pv input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.imx .pv.has{border-style:solid;border-color:#ffc13d;color:transparent}
+.imx input[type=url]{min-height:40px;padding:6px 10px;font-size:14px;border-radius:10px}.imx button{min-height:32px;font-size:14px;color:#ffb3a6}
+.hero.bn{background:linear-gradient(#0e053266,#0e0532f0 92%),var(--bn) center/cover}.hero.bn::after{display:none}
+.bnp{width:min(420px,100%);aspect-ratio:16/9;border-radius:14px;border:2px solid var(--line);background:#1a0848 center/cover;display:grid;place-items:center;color:var(--soft)}.fb{display:flex;gap:10px}.fb button{flex:1;border-radius:99px;border:2px solid var(--line);min-height:52px;font-size:20px}
 #toast{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#240b52;border-radius:99px;padding:6px 22px;display:flex;align-items:center;gap:14px;font-weight:800;white-space:nowrap;box-shadow:0 8px 30px #000a}#toast button{color:#b34300;text-decoration:underline}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 </style>
@@ -120,6 +127,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 <label id="lw"><b>الرابط</b><input type="url" id="link" dir="ltr" autocomplete="off" placeholder="https://youtu.be/...  أو  رابط ينتهي بـ m3u8 / mp4 / mp3"></label>
 <div id="dev" hidden><label class="up"><span id="vt">اختر فيديو MP4 أو صوت MP3 من جهازك</span><input type="file" id="vfile" accept="video/*,audio/*,.mp4,.mp3,.m4a"></label><video id="vp" playsinline muted controls hidden></video><p id="vs" role="status"></p></div>
 <fieldset><legend>القسم</legend><div class="ch" id="fc"></div></fieldset>
+<fieldset><legend>الصور (اختياري)</legend><div class="imgs">
+<div class="imx"><b>بوستر 27:40</b><div class="pv" id="pvp" style="aspect-ratio:27/40">اضغط واختر صورة<input type="file" accept="image/*" data-im="poster"></div><input type="url" dir="ltr" id="urp" placeholder="أو رابط صورة"><button type="button" data-rm="poster">شيل البوستر</button></div>
+<div class="imx"><b>صورة عريضة 16:9</b><div class="pv" id="pvw" style="aspect-ratio:16/9">اضغط واختر صورة<input type="file" accept="image/*" data-im="wide"></div><input type="url" dir="ltr" id="urw" placeholder="أو رابط صورة"><button type="button" data-rm="wide">شيل الصورة</button></div>
+</div></fieldset>
 <p id="err" role="alert" hidden></p><div class="fb"><button class="on" id="save">حفظ</button><button type="button" id="no">إلغاء</button></div></form></dialog>
 
 <dialog id="ad" aria-label="مشاهدة"><button id="adx">إغلاق</button><a class="yt" id="yt" target="_blank" rel="noopener" hidden>افتح في يوتيوب</a><div id="adbox"></div></dialog>
@@ -142,35 +153,39 @@ let items=[],set=load(SKEY,{showAd:false,adLink:''}),view='home',cur=null,undo=n
 
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);return m?m[1]:''};
 const ok=u=>/^https:\/\/((www|m|music)\.)?(youtube\.com|youtu\.be)\/\S+/i.test(u||'');
-const pic=x=>{if(x.thumb&&/^data:image\//.test(x.thumb))return `background-image:url(${x.thumb})`;if(x.kind==='audio')return 'background:radial-gradient(circle at 30% 30%,#37dcff,#1a2a8a 70%)';if(x.file)return 'background:radial-gradient(circle at 30% 30%,#c78bff,#3a1585 70%)';const id=ytId(x.link);return id?`background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`:x.stream?'background:radial-gradient(circle at 30% 30%,#ff5a5a,#7a0d2e 70%)':''};
+const pic=(x,mode)=>{const im=mode==='poster'?isrc(x.poster)||isrc(x.wide):isrc(x.wide)||isrc(x.poster);if(im)return `background-image:url('${im.replace(/'/g,'%27')}')`;if(x.thumb&&/^data:image\//.test(x.thumb))return `background-image:url(${x.thumb})`;if(x.kind==='audio')return 'background:radial-gradient(circle at 30% 30%,#37dcff,#1a2a8a 70%)';if(x.file)return 'background:radial-gradient(circle at 30% 30%,#c78bff,#3a1585 70%)';const id=ytId(x.link);return id?`background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`:x.stream?'background:radial-gradient(circle at 30% 30%,#ff5a5a,#7a0d2e 70%)':''};
 
 $('nav').innerHTML=N.map(n=>`<button data-v="${n[0]}">${ic(n[2])}${n[1]}</button>`).join('');
 $('cats').innerHTML=T.map(n=>`<button data-v="${n[0]}" style="--c:${n[3]}">${ic(n[2])}${n[1]}</button>`).join('');
 $('add').innerHTML=ic('plus')+'أضف مقطعًا';$('edit').innerHTML=ic('pen')+'لوحة التحكم';
 $('fc').innerHTML=C.map(c=>`<label><input type="radio" name="cat" value="${c[0]}"><span>${c[1].replace(' رمضان','')}</span></label>`).join('');
 
-const card=x=>`<article class="card"><button class="pic" style="${pic(x)}" data-a="play" data-id="${esc(x.id)}" aria-label="شاهد ${esc(x.name)}">${x.kind==='audio'||x.file?'<b style="position:absolute;inset:0;display:grid;place-items:center;font-size:54px;opacity:.85">'+(x.kind==='audio'?'♪':'🎬')+'</b>':''}${x.stream?'<b style="position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(20px,2.4vw,30px) Baloo,sans-serif;text-shadow:0 2px 8px #0008">'+esc(x.name)+'<small style="position:absolute;top:10px;inset-inline-start:10px;font-size:13px;background:#ff2d2d;padding:2px 10px;border-radius:99px">● مباشر</small></b>':''}<i>${ic('play')}</i></button><div class="inf"><h3>${esc(x.name)}</h3><button data-a="later" data-id="${esc(x.id)}" class="${x.later?'y l':''}" aria-pressed="${!!x.later}" aria-label="أشاهدها لاحقًا">${ic('clock')}</button><button data-a="fav" data-id="${esc(x.id)}" class="${x.fav?'y':''}" aria-pressed="${!!x.fav}" aria-label="المفضلة">${ic('star')}</button></div></article>`;
-const blank=c=>`<article class="card"><button class="pic" data-a="new" data-c="${c}" aria-label="أضف مقطعًا هنا"><i>${ic('plus')}</i></button><div class="new b">أضف هنا</div></article>`;
+const card=(x,mode)=>`<article class="card${mode==='poster'?' p':''}"><button class="pic" style="${pic(x,mode)}" data-a="play" data-id="${esc(x.id)}" aria-label="شاهد ${esc(x.name)}">${(x.kind==='audio'||x.file)&&!x.poster&&!x.wide?'<b style="position:absolute;inset:0;display:grid;place-items:center;font-size:54px;opacity:.85">'+(x.kind==='audio'?'♪':'🎬')+'</b>':''}${x.stream&&!x.poster&&!x.wide?'<b style="position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(20px,2.4vw,30px) Baloo,sans-serif;text-shadow:0 2px 8px #0008">'+esc(x.name)+'<small style="position:absolute;top:10px;inset-inline-start:10px;font-size:13px;background:#ff2d2d;padding:2px 10px;border-radius:99px">● مباشر</small></b>':''}<i>${ic('play')}</i></button><div class="inf"><h3>${esc(x.name)}</h3><button data-a="later" data-id="${esc(x.id)}" class="${x.later?'y l':''}" aria-pressed="${!!x.later}" aria-label="أشاهدها لاحقًا">${ic('clock')}</button><button data-a="fav" data-id="${esc(x.id)}" class="${x.fav?'y':''}" aria-pressed="${!!x.fav}" aria-label="المفضلة">${ic('star')}</button></div></article>`;
+const blank=(c,mode)=>`<article class="card${mode==='poster'?' p':''}"><button class="pic" data-a="new" data-c="${c}" aria-label="أضف مقطعًا هنا"><i>${ic('plus')}</i></button><div class="new b">أضف هنا</div></article>`;
 
+async function setBanner(v){if(set.banner?.startsWith('idb:')&&set.banner!==v)vdel(set.banner.slice(4));set={...set,banner:v};store(SKEY,set);draw()}
 function panel(){const nm=Object.fromEntries(C.map(c=>[c[0],c[1]]));
  $('out').innerHTML=`<div class="panel"><div class="ph"><h2>لوحة تحكم الفهد</h2><p>اختر القسم، واضغط «أضف».</p><button data-v="home">ارجع للموقع</button></div>
  <div class="secs">${C.map(c=>`<button data-a="new" data-c="${c[0]}" style="--c:${c[3]}">${ic(c[2])}${c[1].replace(' رمضان','')}<b>${items.filter(x=>x.cat===c[0]).length}</b><i>أضف</i></button>`).join('')}</div>
  <div class="list">${items.length?items.map((x,n)=>`<div class="li ${x.hidden?'hd':''}"><div class="th" style="${pic(x)}"></div><div class="nm"><h3>${esc(x.name)}</h3><p>${esc(nm[x.cat]||'')}${x.hidden?' · مخفي':''}</p></div><div class="ac">${n?`<button data-a="top" data-id="${esc(x.id)}">خله أول</button>`:''}<button data-a="hidden" data-id="${esc(x.id)}">${x.hidden?'أظهر':'أخفِ'}</button><button data-a="ed" data-id="${esc(x.id)}">عدّل</button><button class="del" data-a="del" data-id="${esc(x.id)}">احذف</button></div></div>`).join(''):'<p>لا توجد مقاطع بعد. أضف أول مسلسل من فوق.</p>'}</div>
+ <div class="adset"><h3>بنر الموقع 16:9</h3><div class="bnp" id="bnp" style="${isrc(set.banner)?`background-image:url(&quot;${isrc(set.banner)}&quot;)`:''}">${isrc(set.banner)?'':'ما فيه بنر'}</div>
+ <label class="up" style="flex:1 1 200px;min-height:52px;font-size:17px">اختر صورة البنر<input type="file" accept="image/*" id="bnf"></label><input type="url" id="bnu" dir="ltr" placeholder="أو رابط صورة" value="${set.banner&&!set.banner.startsWith('idb:')?esc(set.banner):''}"><button data-bn="1">احفظ الرابط</button>${set.banner?'<button data-bnx="1">شيل البنر</button>':''}</div>
  <div class="adset"><h3>إعلان رمضان (رابط يوتيوب)</h3><input type="url" id="adl" dir="ltr" placeholder="https://youtu.be/..." value="${esc(set.adLink)}"><button data-ad="1">احفظ الإعلان</button><button data-show="1">${set.showAd?'أخفِ زر الإعلان':'أظهر زر الإعلان'}</button></div>
  <div class="adset"><h3>ملف القنوات m3u8 (لـ VLC أو تطبيقات IPTV)</h3><input type="url" dir="ltr" readonly value="${esc(new URL('channels.m3u8',location.href).href)}" onclick="this.select()"><a class="b" href="channels.m3u8" download style="border:2px solid var(--line);border-radius:99px;padding:8px 20px;background:var(--panel)">نزّل الملف</a></div>
  <div class="adset"><h3>رجّع القائمة الأصلية</h3><button data-reset="1">رجّع الحلقات الأصلية</button></div></div>`}
 
-function draw(){
+function hero(){const u=isrc(set.banner);const h=document.querySelector('.hero');h.classList.toggle('bn',!!u);h.style.setProperty('--bn',u?`url("${u}")`:'none')}
+function draw(){hero();
  document.querySelectorAll('[data-v]').forEach(b=>{b.classList.toggle('on',b.dataset.v===view);b.setAttribute('aria-pressed',b.dataset.v===view)});
  const pn=view==='panel';$('cats').hidden=pn;document.querySelector('.tools').hidden=pn;$('adb').hidden=!(set.showAd&&ytId(set.adLink));
  if(pn)return panel();
  const q=$('q').value.trim(),vis=items.filter(x=>!x.hidden),of=c=>vis.filter(x=>x.cat===c);let h='';
  const head=(t,i,b='')=>`<div class="rh">${ic(i)}<h2>${t}</h2>${b}</div>`;
- if(q){const r=vis.filter(x=>x.name.includes(q));h=head('نتائج البحث','tv')+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:'<p>لا يوجد مقطع بهذا الاسم.</p>')}
- else if(view==='home')C.forEach((c,i)=>{const r=of(c[0]);if(i>1&&!r.length)return;let s=r.map(card).join('');if(r.length<5)for(let k=r.length;k<5;k++)s+=blank(c[0]);
+ if(q){const r=vis.filter(x=>x.name.includes(q));h=head('نتائج البحث','tv')+(r.length?`<div class="grid">${r.map(x=>card(x)).join('')}</div>`:'<p>لا يوجد مقطع بهذا الاسم.</p>')}
+ else if(view==='home')C.forEach((c,i)=>{const r=of(c[0]);if(i>1&&!r.length)return;let s=r.map(x=>card(x,'poster')).join('');if(r.length<7)for(let k=r.length;k<7;k++)s+=blank(c[0],'poster');
   h+=`<section>${head(['أحدث المسلسلات الرمضانية','أبرز برامج رمضان'][i]||c[1],c[2],`<button data-s="-1" aria-label="السابق">${ic('r')}</button><button data-s="1" aria-label="التالي">${ic('l')}</button>`)}<div class="row">${s}</div></section>`});
  else{const t=T.find(x=>x[0]===view),own=view==='fav'||view==='later',r=own?vis.filter(x=>x[view]):of(view);
-  h=head(t[1],t[2])+(own&&!r.length?`<p>${view==='fav'?'اضغط النجمة على أي مقطع، ويظهر هنا.':'اضغط الساعة على أي مقطع، ويظهر هنا.'}</p>`:`<div class="grid">${r.map(card).join('')}${own?'':blank(view)}</div>`)}
+  h=head(t[1],t[2])+(own&&!r.length?`<p>${view==='fav'?'اضغط النجمة على أي مقطع، ويظهر هنا.':'اضغط الساعة على أي مقطع، ويظهر هنا.'}</p>`:`<div class="grid">${r.map(x=>card(x)).join('')}${own?'':blank(view)}</div>`)}
  const row=[...document.querySelectorAll('.row')].map(e=>e.scrollLeft);$('out').innerHTML=h;document.querySelectorAll('.row').forEach((e,i)=>e.scrollLeft=row[i]||0);
  first=vis.find(x=>ytId(x.link)||x.stream||x.local||x.file);
 }
@@ -180,7 +195,7 @@ const commit=()=>{items.sort((a,b)=>b.at-a.at);if(!store(KEY,items))note('ما �
 const put=x=>{items=[x,...items.filter(i=>i.id!==x.id)];store(DKEY,load(DKEY,[]).filter(i=>i!==x.id));commit()};
 const del=id=>{items=items.filter(i=>i.id!==id);store(DKEY,[...new Set([...load(DKEY,[]),id])]);commit()};
 
-function open(x){cur=x;pick=null;$('vs').textContent='';$('vp').hidden=true;document.querySelector(`[name=src][value=${x.local?'dev':'url'}]`).checked=true;src();if(x.local)$('vs').textContent='الفيديو محفوظ. اختر ملف ثاني إذا تبغى تغيّره.';$('dt').textContent=x.id?'تعديل المقطع':'أضف مقطعًا';$('name').value=x.name||'';$('link').value=x.stream||x.file||x.link||'';
+function open(x){cur=x;imP={};$('urp').value=x.poster&&!x.poster.startsWith('idb:')?x.poster:'';$('urw').value=x.wide&&!x.wide.startsWith('idb:')?x.wide:'';pv('poster',isrc(x.poster));pv('wide',isrc(x.wide));pick=null;$('vs').textContent='';$('vp').hidden=true;document.querySelector(`[name=src][value=${x.local?'dev':'url'}]`).checked=true;src();if(x.local)$('vs').textContent='الفيديو محفوظ. اختر ملف ثاني إذا تبغى تغيّره.';$('dt').textContent=x.id?'تعديل المقطع':'أضف مقطعًا';$('name').value=x.name||'';$('link').value=x.stream||x.file||x.link||'';
  document.querySelector(`[name=cat][value=${C.some(c=>c[0]===x.cat)?x.cat:'series'}]`).checked=true;$('err').hidden=true;if(!$('dlg').open)$('dlg').showModal()}
 let hls=null;
 /* Videos from the device are kept in this browser (IndexedDB), not uploaded anywhere. */
@@ -189,6 +204,27 @@ const vput=async(k,blob)=>{const d=await vdb();return new Promise((y,n)=>{const 
 const vget=async k=>{const d=await vdb();return new Promise((y,n)=>{const r=d.transaction('v').objectStore('v').get(k);r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)})};
 const vdel=async k=>{try{const d=await vdb();d.transaction('v','readwrite').objectStore('v').delete(k)}catch{}};
 let pick=null,purl=null;
+/* Images: cropped to the exact ratio on this device, kept in IndexedDB as 'idb:key'. */
+const IMG={};
+const isrc=u=>!u?'':u.startsWith('idb:')?(IMG[u]||''):u;
+const loadImgs=async(list)=>{for(const u of list){if(u&&u.startsWith('idb:')&&!IMG[u]){try{const b=await vget(u.slice(4));if(b)IMG[u]=URL.createObjectURL(b)}catch{}}}};
+const crop=async(file,rw,rh,maxW)=>{const bm=await createImageBitmap(file);const r=rw/rh;let sw=bm.width,sh=bm.height;if(sw/sh>r)sw=sh*r;else sh=sw/r;
+ const w=Math.min(maxW,Math.round(sw)),h=Math.round(w/r),c=document.createElement('canvas');c.width=w;c.height=h;
+ c.getContext('2d').drawImage(bm,(bm.width-sw)/2,(bm.height-sh)/2,sw,sh,0,0,w,h);return new Promise(y=>c.toBlob(y,'image/jpeg',.86))};
+const RATIO={poster:[27,40,600],wide:[16,9,1280],banner:[16,9,1920]};
+let imP={};  // pending images for the open dialog: {poster:{blob,url}|null(removed), wide:...}
+const pv=(k,u)=>{const e=$(k==='poster'?'pvp':'pvw');e.style.backgroundImage=u?`url("${u}")`:'';e.classList.toggle('has',!!u)};
+const curImg=k=>k in imP?(imP[k]?imP[k].url:''):isrc(cur?.[k]);
+document.querySelectorAll('[data-im]').forEach(inp=>inp.onchange=async e=>{const f=e.target.files[0],k=e.target.dataset.im;e.target.value='';if(!f)return;
+ try{const b=await crop(f,...RATIO[k]);imP[k]={blob:b,url:URL.createObjectURL(b)};pv(k,imP[k].url);$(k==='poster'?'urp':'urw').value=''}
+ catch{$('err').textContent='ما قدرت أفتح الصورة. جرّب JPG أو PNG.';$('err').hidden=false}});
+['urp','urw'].forEach(id=>$(id).oninput=e=>{const k=id==='urp'?'poster':'wide',v=e.target.value.trim();if(/^https?:\/\/\S+/i.test(v)){imP[k]={url:v};pv(k,v)}});
+document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;imP[k]=null;pv(k,'');$(k==='poster'?'urp':'urw').value=''});
+const applyImgs=async x=>{for(const k of ['poster','wide']){if(!(k in imP))continue;const v=imP[k];
+  if(v===null){delete x[k];continue}
+  if(v.blob){const key='i-'+x.id+'-'+k+'-'+Date.now();try{await vput(key,v.blob)}catch{$('err').textContent='ما في مساحة كافية في المتصفح للصورة.';$('err').hidden=false;return false}
+   if(x[k]?.startsWith('idb:'))vdel(x[k].slice(4));x[k]='idb:'+key;IMG[x[k]]=v.url}else x[k]=v.url}
+ return true};
 const isDev=()=>document.querySelector('[name=src]:checked').value==='dev';
 const src=()=>{$('dev').hidden=!isDev();$('lw').hidden=isDev();$('err').hidden=true};
 document.querySelectorAll('[name=src]').forEach(r=>r.onchange=src);
@@ -218,8 +254,11 @@ const play=async(link,name,stream,local,file,kind)=>{if(file&&!local){$('ad').se
  $('adbox').innerHTML=`<iframe class="frame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
  $('yt').href='https://www.youtube.com/watch?v='+id;$('yt').hidden=false;$('ad').showModal()};
 
+document.addEventListener('change',async e=>{if(e.target.id!=='bnf')return;const f=e.target.files[0];if(!f)return;try{const b=await crop(f,...RATIO.banner),key='banner-'+Date.now();await vput(key,b);IMG['idb:'+key]=URL.createObjectURL(b);setBanner('idb:'+key);toast('انحفظ البنر')}catch{toast('ما قدرت أحفظ الصورة')}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.show){set={...set,showAd:!set.showAd};store(SKEY,set);draw()}
+ if(d.bn){const v=$('bnu').value.trim();if(!/^https?:\/\/\S+/i.test(v)){toast('الصق رابط صورة');return}setBanner(v);toast('انحفظ البنر')}
+ else if(d.bnx){setBanner('');toast('انشال البنر')}
+ else if(d.show){set={...set,showAd:!set.showAd};store(SKEY,set);draw()}
  else if(d.ad){const v=$('adl').value.trim();if(v&&!ytId(v)){toast('هذا مو رابط يوتيوب');return}set={...set,adLink:v,showAd:!!v};store(SKEY,set);draw();toast('انحفظ الإعلان')}
  else if(d.reset){if(confirm('ترجع الحلقات الأصلية؟ أي تعديل سويته بيروح.')){try{localStorage.removeItem(KEY);localStorage.removeItem(DKEY)}catch{}items=[];seed()}}
  else if(d.v){view=d.v;$('q').value='';draw()}
@@ -236,7 +275,7 @@ $('f').onsubmit=async e=>{e.preventDefault();
  if(isDev()){const name=$('name').value.trim();if(!name){$('err').textContent='اكتب الاسم أولًا.';$('err').hidden=false;return}
   if(!pick&&!cur.local){$('err').textContent='اختر الفيديو من جهازك أولًا.';$('err').hidden=false;return}
   const x={...cur,name,cat:document.querySelector('[name=cat]:checked').value,link:'',edited:true};delete x.stream;
-  x.id||=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));x.at||=Date.now();
+  x.id||=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));x.at||=Date.now();if(!await applyImgs(x))return;
   if(pick){$('save').disabled=true;$('vs').textContent='نحفظ الفيديو…';const k='v-'+x.id+'-'+Date.now();
    try{await vput(k,pick.file);if(x.local&&x.local!==k)vdel(x.local);x.local=k;x.thumb=pick.thumb;x.kind=pick.kind}
    catch{$('save').disabled=false;$('vs').textContent='';$('err').textContent='ما في مساحة كافية في المتصفح لهذا الفيديو. جرّب فيديو أصغر.';$('err').hidden=false;return}
@@ -246,14 +285,14 @@ $('f').onsubmit=async e=>{e.preventDefault();
  const x={...cur,name:$('name').value.trim(),link,local:undefined,thumb:undefined,cat:document.querySelector('[name=cat]:checked').value};
  delete x.stream;delete x.file;delete x.kind;if(/\.m3u8(\?|$)/i.test(x.link)){x.stream=x.link;x.link=''}else if(/\.(mp4|webm|mov|m4v|mp3|m4a|aac|wav|ogg)(\?|$)/i.test(x.link)){x.file=x.link;x.kind=/\.(mp3|m4a|aac|wav|ogg)(\?|$)/i.test(x.link)?'audio':'video';x.link=''}
  const m=!x.name?'اكتب الاسم أولًا.':!x.stream&&!x.file&&(!ok(x.link)||!ytId(x.link))?'الصق رابط يوتيوب، أو رابط ينتهي بـ m3u8 أو mp4 أو mp3.':'';if(m){$('err').textContent=m;$('err').hidden=false;return}
- x.edited=true;x.id||=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));x.at||=Date.now();put(x);$('dlg').close();toast('تم الحفظ')};
+ x.edited=true;x.id||=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));x.at||=Date.now();if(!await applyImgs(x))return;put(x);$('dlg').close();toast('تم الحفظ')};
 
 async function seed(){
  // Saved list on this device + any new episodes added to clips.json on GitHub
  // (episodes deleted on this device stay deleted).
- const saved=load(KEY,null),gone=new Set(load(DKEY,[]));items=saved||[];if(saved)draw();
+ const saved=load(KEY,null),gone=new Set(load(DKEY,[]));items=saved||[];await loadImgs([set.banner,...items.flatMap(x=>[x.poster,x.wide])]);if(saved)draw();
  try{const r=await fetch('clips.json',{cache:'no-store'}),base=await r.json(),have=new Set(items.map(x=>x.id));
-  const bm=new Map(base.map(x=>[x.id,x]));items=items.filter(x=>x.edited||!/^live-/.test(x.id)||bm.has(x.id));items=items.map(x=>{const b=bm.get(x.id);return b&&!x.edited?{...x,name:b.name,link:b.link,stream:b.stream,cat:b.cat}:x});
+  const bm=new Map(base.map(x=>[x.id,x]));items=items.filter(x=>x.edited||!/^live-/.test(x.id)||bm.has(x.id));items=items.map(x=>{const b=bm.get(x.id);return b&&!x.edited?{...x,name:b.name,link:b.link,stream:b.stream,cat:b.cat,poster:x.poster||b.poster,wide:x.wide||b.wide}:x});
   items=[...items,...base.filter(x=>!have.has(x.id)&&!gone.has(x.id))];commit()}
  catch{draw();if(!items.length)note('ما قدرت أحمّل قائمة الحلقات. حدّث الصفحة.')}
 }

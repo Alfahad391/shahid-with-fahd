@@ -17,6 +17,8 @@ for (const s of sections) {
       name: `${prefix} – ${c.title}`,
       link: `https://www.youtube.com/watch?v=${c.youtube}`,
       cat: s.category,
+      ...(c.poster && { poster: c.poster }),
+      ...(c.wide && { wide: c.wide }),
       at: at--,
     });
   }
