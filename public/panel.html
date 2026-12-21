@@ -36,6 +36,7 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 nav{display:flex;background:#2a1063e6;border:2px solid var(--line);border-radius:99px;box-shadow:0 0 18px #8a4fe066}
 nav button,.tools button{display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:99px}
 .on{background:linear-gradient(#ffa336,#f56a08)!important;color:#240b00!important;box-shadow:0 0 18px #ff8a1c88}
+.logo{position:absolute;z-index:2;top:14px;right:20px;width:clamp(130px,13vw,220px);height:auto;filter:drop-shadow(0 4px 12px #0008)}
 .moon{width:70px;height:70px;margin:0 auto 6px;border-radius:50%;box-shadow:-16px 8px 0 0 #ffd27a;transform:rotate(-20deg);filter:drop-shadow(0 0 16px #ff8a1c88)}
 h1{position:relative;font-size:clamp(40px,8vw,104px);line-height:1.12;white-space:nowrap;color:#ffe2a0;text-shadow:0 .03em 0 #e8780f,0 .06em 0 #a83d05,0 0 .4em #ff8a1c99}
 .hero p{position:relative;font-size:clamp(16px,1.9vw,30px);font-weight:800;margin:.1em 0 .6em;color:var(--soft)}
@@ -46,7 +47,7 @@ h1{position:relative;font-size:clamp(40px,8vw,104px);line-height:1.12;white-spac
 #ad .frame{display:block;width:100%;aspect-ratio:16/9;border:0}
 #ad video{display:block;width:100%;max-height:86vh}
 #ad .yt{position:absolute;z-index:2;top:10px;left:10px;border-radius:99px;padding:8px 18px;background:var(--or);color:#240b00;font-weight:800}
-@media(max-width:900px){.hero{padding-top:76px}nav button{padding:0 11px;font-size:15px}nav svg{display:none}}
+@media(max-width:900px){.logo{position:relative;top:auto;right:auto;display:block;width:150px;margin:0 auto 8px}.hero{padding-top:76px}nav button{padding:0 11px;font-size:15px}nav svg{display:none}}
 
 /* Main */
 main{max-width:1560px;margin:auto;padding:0 20px 90px}
@@ -111,6 +112,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 </head>
 <body>
 <header class="hero"><div class="stars"></div><div class="top"><nav id="nav" aria-label="القائمة"></nav></div>
+<img class="logo" src="logo.png" alt="رمضان معنا · ستوديو عيون دارك · Eyes Studio Media">
 <div class="moon" aria-hidden="true"></div>
 <h1>شاهد مع الفهد</h1><p>مسلسلات وبرامج رمضان</p>
 <a class="go on b" id="go" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>شاهد الآن</a>
