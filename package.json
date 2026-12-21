@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/seed.mjs",
+    "predev": "node scripts/seed.mjs"
   },
   "dependencies": {
     "@fontsource/tajawal": "^5.3.1",

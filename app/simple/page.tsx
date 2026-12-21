@@ -1,5 +1,5 @@
-import Library from "./Library";
-import data from "../data/clips.json";
+import Library from "../Library";
+import data from "../../data/clips.json";
 
 export default function Home() {
   return (
