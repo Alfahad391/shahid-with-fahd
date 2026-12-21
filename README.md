@@ -20,6 +20,5 @@ npm run dev
 
 ## النشر على GitHub Pages
 1. ارفع المشروع لمستودع على GitHub (فرع `main`).
-2. انقل ملف `github-pages-deploy.yml` إلى المسار `.github/workflows/deploy.yml` (أو من صفحة المستودع: Add file ← Create new file، واكتب الاسم `.github/workflows/deploy.yml` والصق محتوى الملف).
-3. في المستودع: Settings ← Pages ← Source اختر **GitHub Actions**.
-4. كل ما ترفع تعديل، يُبنى الموقع وينشر تلقائيًا على `https://<اسمك>.github.io/<اسم-المستودع>/`.
+2. في المستودع: Settings ← Pages ← Source اختر **GitHub Actions**.
+3. كل ما ترفع تعديل، يُبنى الموقع وينشر تلقائيًا على `https://<اسمك>.github.io/<اسم-المستودع>/`.
