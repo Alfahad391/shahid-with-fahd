@@ -329,7 +329,7 @@ async function seed(){
  // (episodes deleted on this device stay deleted).
  const saved=load(KEY,null),gone=new Set(load(DKEY,[]));items=saved||[];await loadImgs([set.banner,...items.flatMap(x=>[x.poster,x.wide])]);if(saved)draw();
  try{const r=await fetch('clips.json',{cache:'no-store'}),base=await r.json(),have=new Set(items.map(x=>x.id));
-  const bm=new Map(base.map(x=>[x.id,x]));items=items.filter(x=>x.edited||!/^live-/.test(x.id)||bm.has(x.id));items=items.map(x=>{const b=bm.get(x.id);return b&&!x.edited?{...x,name:b.name,link:b.link,stream:b.stream,cat:b.cat,poster:x.poster||b.poster,wide:x.wide||b.wide}:x});
+  const bm=new Map(base.map(x=>[x.id,x]));items=items.filter(x=>x.edited||!(x.base||/^(live|tash|nadeena)-/.test(x.id))||bm.has(x.id));items=items.map(x=>{const b=bm.get(x.id);return b&&!x.edited?{...x,name:b.name,link:b.link,stream:b.stream,cat:b.cat,poster:x.poster||b.poster,wide:x.wide||b.wide}:x});
   items=[...items,...base.filter(x=>!have.has(x.id)&&!gone.has(x.id))];commit()}
  catch{draw();if(!items.length)note('ما قدرت أحمّل قائمة الحلقات. حدّث الصفحة.')}
 }

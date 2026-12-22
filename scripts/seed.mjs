@@ -17,6 +17,7 @@ for (const s of sections) {
       name: `${prefix} – ${c.title}`,
       link: `https://www.youtube.com/watch?v=${c.youtube}`,
       cat: s.category,
+      base: true,
       ...(c.poster && { poster: c.poster }),
       ...(c.wide && { wide: c.wide }),
       at: at--,
@@ -28,7 +29,7 @@ for (const s of sections) {
 const { channels } = JSON.parse(readFileSync("data/channels.json", "utf8"));
 let m3u = "#EXTM3U\n";
 channels.forEach((ch, i) => {
-  if (ch.web !== false) items.push({ id: `live-${ch.name}`, name: ch.name, stream: ch.url, cat: "live", at: at-- });
+  if (ch.web !== false) items.push({ id: `live-${ch.name}`, name: ch.name, stream: ch.url, cat: "live", base: true, at: at-- });
   m3u += `#EXTINF:-1 group-title="${ch.group}",${ch.name}\n${ch.url}\n`;
 });
 writeFileSync("public/channels.m3u8", m3u);
