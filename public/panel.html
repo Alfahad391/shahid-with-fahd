@@ -45,6 +45,17 @@ h1{position:relative;font-size:clamp(40px,8vw,104px);line-height:1.12;white-spac
 #ad{width:min(1180px,calc(100% - 16px));max-width:none;padding:0;background:#000;overflow:hidden;border-radius:22px}
 #ad #adx{position:absolute;z-index:2;top:10px;right:10px;border-radius:99px;padding:4px 20px;background:#fff;color:#240b52}
 #ad .frame{display:block;width:100%;aspect-ratio:16/9;border:0}
+#ad{width:min(1400px,calc(100% - 16px))}.adw{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:#120640}.adm{position:relative;background:#000;align-self:start}
+#pl{display:flex;flex-direction:column;max-height:min(86vh,800px);border-inline-start:2px solid var(--line);min-height:0}
+.plh{padding:14px 14px 4px;display:flex;align-items:baseline;gap:8px}.plh b{font:800 20px Baloo,sans-serif;flex:1;color:#ffe2a0}.plh span{color:var(--soft);font-size:14px}
+.plc{display:flex;gap:6px;align-items:center;padding:6px 14px 10px;flex-wrap:wrap}.plc button{border:2px solid var(--line);background:var(--panel);border-radius:99px;padding:0 14px;min-height:38px;font-size:15px}
+.pla{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);margin-inline-start:auto;cursor:pointer}.pla input{accent-color:var(--or);width:18px;height:18px}
+#pll{list-style:none;margin:0;padding:0 8px 10px;overflow:auto;min-height:0}#pll li{margin:0}
+#pll button{display:grid;grid-template-columns:28px 96px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:start;padding:6px;border-radius:12px;font:500 15px/1.35 Taj,sans-serif;min-height:0}
+#pll button:hover{background:#2a1063}#pll button[aria-current=true]{background:#3a1585;box-shadow:inset 0 0 0 2px var(--or)}
+#pll .n{color:var(--soft);font-size:13px;text-align:center}#pll .t{aspect-ratio:16/9;border-radius:8px;background:linear-gradient(135deg,#3a1585,#a83a0b) center/cover}
+#pll .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:900px){.adw{grid-template-columns:1fr}#pl{border-inline-start:0;border-top:2px solid var(--line);max-height:42vh}}
 #ad video{display:block;width:100%;max-height:86vh}
 #ad .yt{position:absolute;z-index:2;top:10px;left:10px;border-radius:99px;padding:8px 18px;background:var(--or);color:#240b00;font-weight:800}
 @media(max-width:900px){.logo{position:relative;top:auto;right:auto;display:block;width:150px;margin:0 auto 8px}.hero{padding-top:76px}nav button{padding:0 11px;font-size:15px}nav svg{display:none}}
@@ -136,7 +147,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 </div></fieldset>
 <p id="err" role="alert" hidden></p><div class="fb"><button class="on" id="save">حفظ</button><button type="button" id="no">إلغاء</button></div></form></dialog>
 
-<dialog id="ad" aria-label="مشاهدة"><button id="adx">إغلاق</button><a class="yt" id="yt" target="_blank" rel="noopener" hidden>افتح في يوتيوب</a><div id="adbox"></div></dialog>
+<dialog id="ad" aria-label="مشاهدة"><div class="adw"><div class="adm"><button id="adx">إغلاق</button><a class="yt" id="yt" target="_blank" rel="noopener" hidden>افتح في يوتيوب</a><div id="adbox"></div></div>
+<aside id="pl" hidden aria-label="قائمة التشغيل"><div class="plh"><b id="plt"></b><span id="pln"></span></div>
+<div class="plc"><button data-pn="-1">السابق</button><button data-pn="1" class="on">التالي</button><label class="pla"><input type="checkbox" id="auto"> تشغيل تلقائي</label></div>
+<ol id="pll"></ol></aside></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>تراجع</button></div>
 
 <script src="js/hls.min.js"></script>
@@ -201,6 +215,8 @@ const del=id=>{items=items.filter(i=>i.id!==id);store(DKEY,[...new Set([...load(
 function open(x){cur=x;imP={};$('urp').value=x.poster&&!x.poster.startsWith('idb:')?x.poster:'';$('urw').value=x.wide&&!x.wide.startsWith('idb:')?x.wide:'';pv('poster',isrc(x.poster));pv('wide',isrc(x.wide));pick=null;$('vs').textContent='';$('vp').hidden=true;document.querySelector(`[name=src][value=${x.local?'dev':'url'}]`).checked=true;src();if(x.local)$('vs').textContent='الفيديو محفوظ. اختر ملف ثاني إذا تبغى تغيّره.';$('dt').textContent=x.id?'تعديل المقطع':'أضف مقطعًا';$('name').value=x.name||'';$('link').value=x.stream||x.file||x.link||'';
  document.querySelector(`[name=cat][value=${C.some(c=>c[0]===x.cat)?x.cat:'series'}]`).checked=true;$('err').hidden=true;if(!$('dlg').open)$('dlg').showModal()}
 let hls=null;
+const show=()=>{if(!$('ad').open)$('ad').showModal()};
+const stopMedia=()=>{if(hls){hls.destroy();hls=null}$('adbox').innerHTML='';$('yt').hidden=true};
 /* Videos from the device are kept in this browser (IndexedDB), not uploaded anywhere. */
 const vdb=()=>new Promise((y,n)=>{const r=indexedDB.open('fahd-videos',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
 const vput=async(k,blob)=>{const d=await vdb();return new Promise((y,n)=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(blob,k);t.oncomplete=y;t.onerror=()=>n(t.error)})};
@@ -244,22 +260,40 @@ $('vfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
   pick={file:f,thumb:c.toDataURL('image/jpeg',.7),kind:'video'};if(!$('name').value.trim())$('name').value=f.name.replace(/\.[^.]+$/,'').slice(0,60);
   $('vs').textContent='الفيديو جاهز ('+Math.max(1,Math.round(f.size/1048576))+' ميجا). اضغط «حفظ».'}
  catch{pick=null;v.hidden=true;$('vs').textContent='';$('err').textContent='هذا الملف ما يفتح في المتصفح. جرّب MP4 للفيديو أو MP3 للصوت.';$('err').hidden=false}};
-const play=async(link,name,stream,local,file,kind)=>{if(file&&!local){$('ad').setAttribute('aria-label',name);$('adbox').innerHTML=kind==='audio'?'<p style="padding:50px 20px 10px;text-align:center;font:800 26px Baloo,sans-serif">♪ '+esc(name)+'</p><audio controls autoplay style="width:100%;display:block"></audio>':'<video controls autoplay playsinline></video>';const m=$('adbox').lastChild;m.src=file;$('ad').showModal();m.play().catch(()=>{});return}
+const play=async(link,name,stream,local,file,kind)=>{stopMedia();if(file&&!local){$('ad').setAttribute('aria-label',name);$('adbox').innerHTML=kind==='audio'?'<p style="padding:50px 20px 10px;text-align:center;font:800 26px Baloo,sans-serif">♪ '+esc(name)+'</p><audio controls autoplay style="width:100%;display:block"></audio>':'<video controls autoplay playsinline></video>';const m=$('adbox').lastChild;m.src=file;m.onended=autoNext;show();m.play().catch(()=>{});return}
  if(local){let b=null;try{b=await vget(local)}catch{}if(!b){toast('الفيديو مو محفوظ في هذا الجهاز');return}
-  if(purl)URL.revokeObjectURL(purl);purl=URL.createObjectURL(b);$('ad').setAttribute('aria-label',name);$('adbox').innerHTML=kind==='audio'?'<p style="padding:50px 20px 10px;text-align:center;font:800 26px Baloo,sans-serif">♪ '+esc(name)+'</p><audio controls autoplay style="width:100%;display:block"></audio>':'<video controls autoplay playsinline></video>';const v=$('adbox').lastChild;v.src=purl;$('ad').showModal();v.play().catch(()=>{});return}
+  if(purl)URL.revokeObjectURL(purl);purl=URL.createObjectURL(b);$('ad').setAttribute('aria-label',name);$('adbox').innerHTML=kind==='audio'?'<p style="padding:50px 20px 10px;text-align:center;font:800 26px Baloo,sans-serif">♪ '+esc(name)+'</p><audio controls autoplay style="width:100%;display:block"></audio>':'<video controls autoplay playsinline></video>';const v=$('adbox').lastChild;v.src=purl;v.onended=autoNext;show();v.play().catch(()=>{});return}
  if(stream){$('ad').setAttribute('aria-label',name);$('adbox').innerHTML='<video controls autoplay playsinline></video>';const v=$('adbox').firstChild;
   const fail=()=>{$('adbox').innerHTML='<p style="padding:60px 20px;text-align:center">القناة ما اشتغلت الحين. جرّب بعدين، أو افتحها في VLC.</p>'};
   if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=stream;
   else if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(stream);hls.attachMedia(v);hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail()})}
   else fail();
-  v.onerror=fail;v.play().catch(()=>{});$('ad').showModal();return}
+  v.onerror=fail;v.play().catch(()=>{});show();return}
  const id=ytId(link);if(!id)return;$('ad').setAttribute('aria-label',name);
- $('adbox').innerHTML=`<iframe class="frame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
- $('yt').href='https://www.youtube.com/watch?v='+id;$('yt').hidden=false;$('ad').showModal()};
+ $('adbox').innerHTML=`<iframe class="frame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" onload="this.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');this.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'*')" title="${esc(name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+ $('yt').href='https://www.youtube.com/watch?v='+id;$('yt').hidden=false;show()};
 
+/* Playlist: episodes of the same show (name before " – ", without the part number), in site order. */
+let Q=[],qi=-1;
+const grp=x=>{const p=String(x.name).split(' – ');return p.length>1?p[0].replace(/\s*\d+$/,'').trim():'§'+x.cat};
+const short=x=>{const p=String(x.name).split(' – ');return p.length>1?p.slice(1).join(' – '):x.name};
+const partOf=x=>{const m=String(x.name).split(' – ')[0].match(/(\d+)$/);return m?'الجزء '+m[1]:''};
+const go=i=>{if(i<0||i>=Q.length)return;qi=i;const x=Q[i];renderPL();play(x.link,x.name,x.stream,x.local,x.file,x.kind)};
+const playItem=x=>{const vis=items.filter(i=>!i.hidden),g=grp(x);Q=vis.filter(i=>grp(i)===g&&i.cat===x.cat);qi=Q.findIndex(i=>i.id===x.id);if(qi<0){Q=[x];qi=0}go(qi)};
+function autoNext(){if(set.auto!==false&&qi<Q.length-1)go(qi+1)}
+function renderPL(){const on=Q.length>1;$('pl').hidden=!on;if(!on)return;const g=grp(Q[qi]);
+ $('plt').textContent=g.startsWith('§')?(C.find(c=>c[0]===g.slice(1))||['',g.slice(1)])[1]:g;$('pln').textContent=(qi+1)+' / '+Q.length;$('auto').checked=set.auto!==false;
+ let last='';$('pll').innerHTML=Q.map((x,i)=>{const pt=partOf(x),h=pt&&pt!==last?`<li class="n" style="padding:8px 6px 2px;color:#ffc13d;font-weight:800">${pt}</li>`:'';last=pt;
+  return h+`<li><button data-q="${i}" aria-current="${i===qi}"><span class="n">${i===qi?'▶':i+1}</span><span class="t" style="${pic(x)}"></span><span class="nm">${esc(short(x))}</span></button></li>`}).join('');
+ $('pll').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})}
+$('auto').onchange=e=>{set={...set,auto:e.target.checked};store(SKEY,set)};
+window.addEventListener('message',e=>{if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
+ if((d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0))autoNext()});
 document.addEventListener('change',async e=>{if(e.target.id!=='bnf')return;const f=e.target.files[0];if(!f)return;try{const b=await crop(f,...RATIO.banner),key='banner-'+Date.now();await vput(key,b);IMG['idb:'+key]=URL.createObjectURL(b);setBanner('idb:'+key);toast('انحفظ البنر')}catch{toast('ما قدرت أحفظ الصورة')}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.bn){const v=$('bnu').value.trim();if(!/^https?:\/\/\S+/i.test(v)){toast('الصق رابط صورة');return}setBanner(v);toast('انحفظ البنر')}
+ if(d.q!==undefined){go(+d.q)}
+ else if(d.pn){go(qi+(+d.pn))}
+ else if(d.bn){const v=$('bnu').value.trim();if(!/^https?:\/\/\S+/i.test(v)){toast('الصق رابط صورة');return}setBanner(v);toast('انحفظ البنر')}
  else if(d.bnx){setBanner('');toast('انشال البنر')}
  else if(d.show){set={...set,showAd:!set.showAd};store(SKEY,set);draw()}
  else if(d.ad){const v=$('adl').value.trim();if(v&&!ytId(v)){toast('هذا مو رابط يوتيوب');return}set={...set,adLink:v,showAd:!!v};store(SKEY,set);draw();toast('انحفظ الإعلان')}
@@ -268,12 +302,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.s)b.closest('section').querySelector('.row').scrollBy({left:-d.s*b.closest('section').clientWidth*.8,behavior:'smooth'});
  else if(d.a==='new')open({cat:d.c});
  else if(d.a){const x=items.find(i=>i.id===d.id);if(!x)return;
-  if(d.a==='play')play(x.link,x.name,x.stream,x.local,x.file,x.kind);else if(d.a==='ed')open(x);else if(d.a==='del'){del(x.id);let back=false;toast('انحذف',()=>{back=true;put(x)});if(x.local)setTimeout(()=>{if(!back)vdel(x.local)},8000)}else if(d.a==='top')put({...x,at:Date.now()});else put({...x,[d.a]:!x[d.a]})}});
+  if(d.a==='play')playItem(x);else if(d.a==='ed')open(x);else if(d.a==='del'){del(x.id);let back=false;toast('انحذف',()=>{back=true;put(x)});if(x.local)setTimeout(()=>{if(!back)vdel(x.local)},8000)}else if(d.a==='top')put({...x,at:Date.now()});else put({...x,[d.a]:!x[d.a]})}});
 $('add').onclick=()=>open({cat:C.some(c=>c[0]===view)?view:'series'});
 $('edit').onclick=()=>{view='panel';$('q').value='';draw();$('out').scrollIntoView({behavior:'smooth'})};$('q').oninput=draw;$('no').onclick=()=>$('dlg').close();
-$('go').onclick=e=>{e.preventDefault();first?play(first.link,first.name,first.stream,first.local,first.file,first.kind):open({cat:'series'})};
+$('go').onclick=e=>{e.preventDefault();first?playItem(first):open({cat:'series'})};
 $('toast').lastChild.onclick=()=>{undo?.();$('toast').hidden=true};
-$('adb').onclick=()=>play(set.adLink,'إعلان رمضان');$('adx').onclick=()=>$('ad').close();$('ad').onclose=()=>{if($('ad').open)return;if(hls){hls.destroy();hls=null}$('adbox').innerHTML='';$('yt').hidden=true};
+$('adb').onclick=()=>{Q=[];qi=-1;renderPL();play(set.adLink,'إعلان رمضان')};$('adx').onclick=()=>$('ad').close();$('ad').onclose=()=>{if($('ad').open)return;stopMedia();Q=[];qi=-1};
 $('f').onsubmit=async e=>{e.preventDefault();
  if(isDev()){const name=$('name').value.trim();if(!name){$('err').textContent='اكتب الاسم أولًا.';$('err').hidden=false;return}
   if(!pick&&!cur.local){$('err').textContent='اختر الفيديو من جهازك أولًا.';$('err').hidden=false;return}
